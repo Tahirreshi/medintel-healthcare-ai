@@ -305,6 +305,9 @@ def run_sql_query():
 @app.route('/api/audit', methods=['GET'])
 def get_audit_logs():
     role, user_name = get_current_user_context(request)
+    if not ROLES[role]["can_view_audit"]:
+        return jsonify({"error": "Audit logs are restricted in the public demo"}), 403
+
     session = SessionLocal()
 
     logs = session.query(AuditLog).order_by(AuditLog.timestamp.desc()).limit(50).all()
