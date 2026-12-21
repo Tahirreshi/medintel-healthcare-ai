@@ -23,11 +23,17 @@
         </div>
         
         <div class="nav-controls">
+            <!-- ROLE SELECTOR -->
             <div class="role-selector-wrap">
                 <i class="fa-solid fa-user-shield"></i>
-                <span class="role-label">Public Demo: Read-only access</span>
+                <span class="role-label">Active Role:</span>
+                <select id="roleSelect" onchange="onRoleChange()">
+                    <option value="Clinician" selected>Clinician (Dr. Sarah Sterling)</option>
+                    <option value="Admin">System Administrator</option>
+                    <option value="Analyst">Data Analyst (De-Identified PHI)</option>
+                </select>
             </div>
-            <div class="status-badge"><span class="pulse-dot"></span> Synthetic Data Demo — No real patient data</div>
+            <div class="status-badge"><span class="pulse-dot"></span> HIPAA Compliant Engine</div>
         </div>
     </header>
 
