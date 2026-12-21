@@ -18,7 +18,7 @@ ROLES = {
         "description": "Attending Physician / Care Manager",
         "can_view_patients": True,
         "can_anonymize": False,
-        "can_run_ml": True,
+        "can_run_ml": False,
         "can_upload_docs": False,
         "can_execute_sql": False,
         "can_view_audit": False
@@ -53,9 +53,10 @@ def log_audit_action(user_role, user_name, action, resource, ip_address="127.0.0
         print(f"[Audit Security] Failed to log action: {e}")
 
 def get_current_user_context(req):
-    """Extract user role and name from HTTP headers or default to Clinician."""
-    role = req.headers.get("X-User-Role", "Clinician")
-    name = req.headers.get("X-User-Name", "Dr. Sarah Sterling")
-    if role not in ROLES:
-        role = "Clinician"
-    return role, name
+    """Return a fixed, least-privilege identity for the unauthenticated public demo.
+
+    Never trust role or username values supplied by the browser. A real
+    multi-user deployment must replace this with authenticated server-side
+    identity and authorization.
+    """
+    return "Clinician", "Public Demo Visitor"
