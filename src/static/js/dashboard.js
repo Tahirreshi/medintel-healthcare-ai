@@ -1,5 +1,7 @@
 // MEDINTEL CLINICAL INTELLIGENCE DASHBOARD CONTROLLER
 
+let activeRole = "Clinician";
+let activeUserName = "Dr. Sarah Sterling";
 let allPatientsData = [];
 let riskChartInstance = null;
 let trendChartInstance = null;
@@ -9,8 +11,24 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function getAuthHeaders() {
-    // Public demo identity and permissions are enforced by the server.
-    return { "Content-Type": "application/json" };
+    return {
+        "Content-Type": "application/json",
+        "X-User-Role": activeRole,
+        "X-User-Name": activeUserName
+    };
+}
+
+function onRoleChange() {
+    const sel = document.getElementById("roleSelect");
+    activeRole = sel.value;
+    if (activeRole === "Clinician") activeUserName = "Dr. Sarah Sterling";
+    else if (activeRole === "Admin") activeUserName = "System Administrator";
+    else activeUserName = "Data Science Analyst";
+
+    console.log(`[Security] Active Role set to: ${activeRole}`);
+    loadDashboardStats();
+    loadPatients();
+    loadAuditLogs();
 }
 
 function switchTab(tabId) {
